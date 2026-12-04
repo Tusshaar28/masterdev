@@ -1,0 +1,18 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Starting Python project...'
+                bat 'python --version'
+            }
+        }
+
+        stage('Run Python') {
+            steps {
+                bat 'python jenkins_test.py'
+            }
+        }
+    }
+}
