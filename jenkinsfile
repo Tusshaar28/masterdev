@@ -1,18 +1,41 @@
-pipeline {
+pipeline
+{
     agent any
 
-    stages {
-        stage('Build') {
-            steps {
-                echo 'Starting Python project...'
-                bat 'python --version'
+    environment
+    {
+       APP_NAME = "ABC"
+    }
+
+    stages
+    {
+        stage("Build")
+            {
+            steps
+            {
+            bat "echo Building %APP_NAME%"
+            }
+            }
+        stage("Run")
+            {
+            steps
+            {
+            echo "Running"
+            }
+            }
+        stage("Deploy")
+        {
+            steps
+            {
+            echo "Deploy"
             }
         }
-
-        stage('Run Python') {
-            steps {
-                bat 'python stat.py'
-            }
+    }
+    post
+    {
+       always
+       {
+        echo "Donezo"
         }
     }
 }
