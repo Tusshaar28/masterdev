@@ -1,41 +1,31 @@
-pipeline
-{
+pipeline {
     agent any
 
-    environment
-    {
-       APP_NAME = "ABC"
+    environment {
+        TARGET_ENV = 'Development'
     }
 
-    stages
-    {
-        stage("Build")
-            {
-            steps
-            {
-            bat "echo Building %APP_NAME%"
-            }
-            }
-        stage("Run")
-            {
-            steps
-            {
-            echo "Running"
-            }
-            }
-        stage("Deploy")
-        {
-            steps
-            {
-            echo "Deploy"
+    stages {
+        stage('Build') {
+            steps {
+                echo 'Building application...'
             }
         }
-    }
-    post
-    {
-       always
-       {
-        echo "Donezo"
+
+        stage('Test') {
+            steps {
+                echo 'Testing application...'
+            }
+        }
+
+        stage('Deploy') {
+            when {
+                environment name: 'TARGET_ENV', value: 'Production'
+            }
+
+            steps {
+                echo 'Deploying application...'
+            }
         }
     }
 }
