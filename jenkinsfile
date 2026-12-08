@@ -1,60 +1,31 @@
 pipeline {
     agent any
 
-    environment {
-        TARGET_ENV = 'Development'
-    }
-
     stages {
-        stage('Build') {
+        stage('Install Dependencies') {
             steps {
-                echo 'Building application...'
+                bat 'python -m pip install -r requirements.txt'
             }
         }
 
         stage('Test') {
             steps {
-        echo 'Testing application...'
-
-        catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
-            bat 'exit 1'
-        }
-    }
-        }
-        stage('Credentials Test') {
-    steps {
-        withCredentials([
-            string(
-                credentialsId: 'deployment-token',
-                variable: 'API_TOKEN'
-            )
-        ]) {
-            bat '''
-                @echo off
-                if "%API_TOKEN%"=="demo-token-12345" (
-                    echo Authentication successful!
-                ) else (
-                    echo Authentication failed!
-                    exit /b 1
-                )
-            '''
-        }
-    }
-}
-        stage('Deploy') {
-            when {
-                environment name: 'TARGET_ENV', value: 'Production'
-            }
-
-            steps {
-                echo 'Deploying application...'
+                bat 'python -m pytest -v'
             }
         }
     }
 
-    post{
-        always{
-        echo "this is ending"
+    post {
+        success {
+            echo 'All tests passed!'
+        }
+
+        failure {
+            echo 'Build or tests failed!'
+        }
+
+        always {
+            echo 'Pipeline execution completed.'
         }
     }
 }
