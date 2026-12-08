@@ -21,7 +21,18 @@ pipeline {
         }
     }
         }
-
+        stage('Credentials Test') {
+    steps {
+        withCredentials([
+            string(
+                credentialsId: 'deployment-token',
+                variable: 'API_TOKEN'
+            )
+        ]) {
+            bat 'echo Credential successfully accessed!'
+        }
+    }
+}
         stage('Deploy') {
             when {
                 environment name: 'TARGET_ENV', value: 'Production'
