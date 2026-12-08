@@ -29,7 +29,15 @@ pipeline {
                 variable: 'API_TOKEN'
             )
         ]) {
-            bat 'echo Credential successfully accessed!'
+            bat '''
+                @echo off
+                if "%API_TOKEN%"=="demo-token-12345" (
+                    echo Authentication successful!
+                ) else (
+                    echo Authentication failed!
+                    exit /b 1
+                )
+            '''
         }
     }
 }
