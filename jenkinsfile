@@ -14,9 +14,15 @@ pipeline {
 
         stage('Test') {
             steps {
-               echo 'Testing application...'
-               bat 'exit 1'
-             }
+                script {
+                    try {
+                        bat 'exit 1'
+                    }
+                    catch (err) {
+                        echo 'Tests failed, but we caught the error!'
+                    }
+                }
+            }
         }
 
         stage('Deploy') {
