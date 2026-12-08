@@ -14,15 +14,12 @@ pipeline {
 
         stage('Test') {
             steps {
-                script {
-                    try {
-                        bat 'exit 1'
-                    }
-                    catch (err) {
-                        echo 'Tests failed, but we caught the error!'
-                    }
-                }
-            }
+        echo 'Testing application...'
+
+        catchError(buildResult: 'UNSTABLE', stageResult: 'UNSTABLE') {
+            bat 'exit 1'
+        }
+    }
         }
 
         stage('Deploy') {
